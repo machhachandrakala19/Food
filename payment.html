@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payment</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {
+    background: linear-gradient(135deg, #bac2d0, #d6bcd4);
+    min-height: 100vh;
+}
+
+/* CENTER CARD */
+.payment-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+}
+
+/* GLASS CARD */
+.payment-box {
+    width: 380px;
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 30px;
+    color: white;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+/* INPUT */
+.payment-box input,
+.payment-box select {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+/* BUTTON */
+.payment-box button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #4CAF50, #00c9a7);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.payment-box button:hover {
+    transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <div class="logo">Delicious</div>
+    <ul>
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#menu">Menu</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="index.html#logout">Logout</a></li>
+    </ul>
+</nav>
+</header>
+
+<div class="payment-container">
+    <div class="payment-box">
+        <h2>Secure Payment</h2>
+
+        <input type="text" id="cardNumber" placeholder="Card Number">
+        <input type="text" id="cardName" placeholder="Name on Card">
+
+        <input type="number" id="phoneNumber" placeholder="Phone Number" style="display:none;">
+        <select id="paymentMethod" onchange="handlePaymentChange()">
+        <option value="">Payment Method</option>
+        <option value="upi">UPI</option>
+        <option value="card">Card</option>
+        <option value="phonepe">PhonePe</option>
+        <option value="cod">Cash on Delivery</option>
+     </select>
+
+        <button onclick="payNow()">Pay ₹<span id="amount">0</span></button>
+    </div>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let total = cart.reduce((sum, item) => sum + item.price, 0);
+document.getElementById("amount").innerText = total;
+
+function payNow() {
+    alert("Payment Successful!");
+    localStorage.removeItem("cart");
+    window.location.href = "success.html";
+}
+
+
+
+// 👉 ADD YOUR FUNCTION HERE
+function handlePaymentChange() {
+    let method = document.getElementById("paymentMethod").value;
+
+    let cardNumber = document.getElementById("cardNumber");
+    let cardName = document.getElementById("cardName");
+    let phoneNumber = document.getElementById("phoneNumber");
+
+    cardNumber.style.display = "none";
+    cardName.style.display = "none";
+    phoneNumber.style.display = "none";
+
+    if (method === "card") {
+        cardNumber.style.display = "block";
+        cardName.style.display = "block";
+    } 
+    else if (method === "phonepe" || method === "upi") {
+        phoneNumber.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>

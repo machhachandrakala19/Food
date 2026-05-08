@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Delicious</title>
+
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0f110f;
+}
+
+/* Box */
+.auth-box {
+    width: 350px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+/* Inputs */
+.auth-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* Button */
+.auth-box button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(45deg, #4CAF50, #00c9a7);
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Toggle text */
+.toggle {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.toggle span {
+    color: #1192dd;
+    cursor: pointer;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="auth-box">
+    <h2 id="title">Login</h2>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="email" id="email" placeholder="Email" style="display:none;">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="handleAuth()">Login</button>
+
+    <div class="toggle" id="toggleText">
+        Don't have an account? <span onclick="toggleMode()">Create Account</span>
+    </div>
+</div>
+
+<script>
+let isLogin = true;
+
+// Toggle Login / Signup
+function toggleMode() {
+    isLogin = !isLogin;
+
+    document.getElementById("title").innerText = isLogin ? "Login" : "Create Account";
+    document.querySelector("button").innerText = isLogin ? "Login" : "Create Account";
+
+    document.getElementById("email").style.display = isLogin ? "none" : "block";
+
+    document.getElementById("toggleText").innerHTML = isLogin
+        ? `Don't have an account? <span onclick="toggleMode()">Create Account</span>`
+        : `Already have an account? <span onclick="toggleMode()">Login</span>`;
+}
+
+// Main Logic
+function handleAuth() {
+    let username = document.getElementById("username").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    if (!username || !password || (!isLogin && !email)) {
+        alert("Fill all fields");
+        return;
+    }
+
+    // CREATE ACCOUNT
+    if (!isLogin) {
+
+        let userExists = users.find(u => u.username === username);
+        if (userExists) {
+            alert("Account already exists. Please login.");
+            toggleMode();
+            return;
+        }
+
+        users.push({ username, email, password });
+        localStorage.setItem("users", JSON.stringify(users));
+
+        alert("Account created successfully. Please login now.");
+        toggleMode();
+    }
+
+    // LOGIN
+    else {
+        let user = users.find(u => u.username === username && u.password === password);
+
+        if (!user) {
+            alert("No account found. Please create account first.");
+            toggleMode();
+            return;
+        }
+
+        localStorage.setItem("isLoggedIn", "true");
+        localStorage.setItem("currentUser", username);
+
+        // GO TO HOME PAGE
+        window.location.href = "index.html";
+    }
+}
+</script>
+
+</body>
+</html>

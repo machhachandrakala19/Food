@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tracking</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {
+    background: #f4f4f4;
+}
+h2{
+    text-align: center;
+}
+
+/* CARD */
+.tracking-box {
+    max-width: 500px;
+    margin: 100px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+/* STEPS */
+.progress {
+    position: relative;
+    margin-top: 40px;
+}
+
+
+
+.step {
+    position: relative;
+    margin: 20px 0;
+    font-size: 18px;
+    opacity: 0.4;
+    text-align: center;
+    padding-left: 20px;
+}
+
+/* CIRCLE */
+.step::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: 5px;
+    width: 15px;
+    height: 15px;
+    background: #ccc;
+    border-radius: 50%;
+}
+
+/* ACTIVE */
+.step.active {
+    color: green;
+    opacity: 1;
+    font-weight: bold;
+}
+
+.step.active::before {
+    background: green;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <div class="logo">Delicious</div>
+    <ul>
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#menu">Menu</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="index.html#logout">Logout</a></li>
+    </ul>
+</nav>
+</header>
+
+<div class="tracking-box">
+    <h2>Live Order Tracking</h2>
+
+    <div class="progress">
+        <div id="s1" class="step">Order Confirmed</div>
+        <div id="s2" class="step">Preparing Food</div>
+        <div id="s3" class="step">Out for Delivery</div>
+        <div id="s4" class="step">Delivered</div>
+    </div>
+</div>
+
+<script>
+let steps = ["s1","s2","s3","s4"];
+let i = 0;
+
+function update() {
+    if(i < steps.length) {
+        document.getElementById(steps[i]).classList.add("active");
+        i++;
+    }
+}
+
+setInterval(update, 2500);
+</script>
+
+</body>
+</html>

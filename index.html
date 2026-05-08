@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delicious Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">Delicious</div> 
+
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+                
+                
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Welcome to Delicious Restaurant</h1>
+        <p>Taste the best dishes in town!</p>
+        <input type="text" placeholder="Search food..." onkeyup="searchMenu()">
+        
+    </section>
+    <!--Menu Section-->
+    <section id="menu">
+        <h2 style="margin-bottom: 20px; font-size: 40px ; ">Our Menu</h2>
+        <section id="menu">
+
+   
+<button class="filter-btn active" onclick="filterMenu('all', this)">All</button>
+<button class="filter-btn" onclick="filterMenu('juice', this)">Juices</button>
+<button class="filter-btn" onclick="filterMenu('snack', this)">Snacks</button>
+<button class="filter-btn" onclick="filterMenu('tiffin', this)">Tiffins</button>
+<button class="filter-btn" onclick="filterMenu('meal', this)">Meals</button>
+
+              
+            <div class="menu-container ">
+                        <div class="menu-item juice">
+                <img src="Downloads/carrot juice.jpg" alt="Carrot">
+                <h3>Carrot Juice</h3>
+                <p>25</p>
+            </div>
+
+            <div class="menu-item snack">
+                <img src="Downloads/chicken straters.jpg" alt="chicken">
+                <h3>Chicken Straters</h3>
+                <p>150</p>
+            </div>
+
+            <div class="menu-item tiffin">
+                <img src="Downloads/idly.jpg" alt="idly">
+                <h3>Idli</h3>
+                <p>40</p>
+            </div>
+
+            <div class="menu-item snack">
+                <img src="Downloads/egg puff.jpg" alt ="puff">
+                <h3>Egg Puff</h3>
+                <p>120</p>
+            </div>
+            <div class="menu-item snack">
+                <img src="Downloads/pizza.jpg" alt="Pizza">
+                <h3>Pizza</h3>
+                <p>120</p>
+                
+            </div>
+            <div class="menu-item  snack">
+                <img src="C:\Users\Dell\Downloads\pexels-valeriya-1639562.jpg" alt="Burger">
+                 <h3>Burger</h3>
+                <p>70</p>
+                   
+            </div>
+            <div class="menu-item snack">
+                <img src="C:\Users\Dell\Downloads\pexels-enginakyurt-1437267.jpg" alt="Pasta">
+                <h3>Pasta</h3>
+                <p>60</p> 
+                
+            </div>
+            <div class="menu-item snack">
+                <img src="C:\Users\Dell\Downloads\pexels-momo-king-3616480-5409020.jpg" alt="Noodles">
+                <h3>Noodles</h3>
+                <p>70</p>
+            </div>
+             <div class="menu-item meal">
+                <img src="Downloads/biryani.jpg" alt="Biryani">
+                <h3>Biryani</h3>
+                <p>220</p>
+            </div>
+            <div class="menu-item snack">
+                <img src="Downloads/cake.jpg" alt="Cake">
+                <h3>Cake</h3>
+                <p>80</p>
+            </div>
+            <div class="menu-item snack">
+                <img src="Downloads/coffee.jpg" alt="cold coffee">
+                <h3>cold coffee</h3>
+                <p>90</p>
+            </div>
+            
+            <div class="menu-item snack">
+                <img src="Downloads/fries.jpg" alt="French fries">
+                <h3>French fries</h3>
+                <p>80</p>
+            </div>
+            <div class="menu-item juice">
+                <img src="Downloads/icecream.jpg" alt="Ice Cream">
+                <h3>Cream</h3>
+                <p>20</p>
+            </div>
+            <div class="menu-item juice">
+                <img src="Downloads/milkshake.jpg" alt="Milkshake">
+                <h3>Milkshake</h3>
+                <p>60</p>
+            </div>
+            <div class="menu-item snack">
+                <img src="Downloads/puff.jpg" alt="Puff">
+                <h3>Puff</h3>
+                <p>50</p>
+            </div>
+             <div class="menu-item tiffin">
+                <img src="Downloads/vada.jpg" alt="Vada">
+                <h3>Vada</h3>
+                <p>70</p>
+            </div>
+             <div class="menu-item tiffin">
+                <img src="Downloads/uthapam.jpg" alt="uthapam">
+                <h3>Uthapam</h3>
+                <p>50</p>
+            </div>
+             <div class="menu-item snack">
+                <img src="Downloads/sweets.jpg" alt="sweets">
+                <h3>Sweets</h3>
+                <p>60</p>
+            </div>
+             <div class="menu-item tiffin">
+                <img src="Downloads/special dosa.jpg" alt="special dosa">
+                <h3>Special Dosa</h3>
+                <p>50</p>
+            </div>
+             <div class="menu-item snack">
+                <img src="Downloads/samosa.jpg" alt="samosa">
+                <h3>Samosa</h3>
+                <p>30</p>
+            </div>
+             <div class="menu-item tiffin">
+                <img src="Downloads/podi idly (2).jpg" alt="podi idly">
+                <h3>Podi idly</h3>
+                <p>50</p>
+            </div>
+             <div class="menu-item meal">
+                <img src="Downloads/prawns fry.jpg" alt="Prawns">
+                <h3>Prawns</h3>
+                <p>80</p>
+            </div>
+             <div class="menu-item juice">
+                <img src="Downloads/orange 1 juice.jpg" alt="orange juice">
+                <h3>Orange juice</h3>
+                <p>30</p>
+            </div>
+             <div class="menu-item juice">
+                <img src="Downloads/mosami juice.jpg" alt="mosami juice">
+                <h3>Mosami juice</h3>
+                <p>25</p>
+            </div>
+             <div class="menu-item juice">
+                <img src="Downloads/mango juice.jpg" alt="Mango juice">
+                <h3>Mango juice</h3>
+                <p>40</p>
+            </div>
+             <div class="menu-item meal">
+                <img src="Downloads/lollipop biryani.jpg" alt="lollipop biryani">
+                <h3>Lollopop Biryani</h3>
+                <p>350</p>
+            </div>
+             <div class="menu-item tiffin">
+                <img src="Downloads/karam dosa.jpg" alt="karam dosa">
+                <h3>Karam Dosa</h3>
+                <p>50</p>
+            </div>
+             <div class="menu-item meal">
+                <img src="Downloads/full meal.jpg" alt="meal">
+                <h3>Full Meals</h3>
+                <p>90</p>
+            </div>
+             <div class="menu-item snack">
+                <img src="Downloads/cookies.jpg" alt="cookies">
+                <h3>Cookies</h3>
+                <p>20</p>
+            </div>
+             <div class="menu-item meal">
+                <img src="Downloads/egg rice.jpg" alt="egg">
+                <h3>Egg Rice</h3>
+                <p>100</p>
+            </div>
+
+           
+        </div>
+    </section>
+    
+
+
+    <!-- About Section -->
+     
+    <section id="about">
+
+    <h2 class="about-title">About</h2>
+
+    <div class="about-content">
+
+        <div class="about-text">
+            <p>
+                <br>Delicious Restaurant has been serving the community with fresh, tasty dishes for over 10 years. Our chefs use only the finest ingredients to create unforgettable meals for you and your family.
+                Serving flavor, freshness, and unforgettable dining experiences since 2015.<br>
+                <b>Detailed About Information</b>
+               <br> Delicious Restaurant is dedicated to bringing the finest culinary experiences to our community. Our chefs combine traditional recipes with modern techniques, using only fresh, high-quality ingredients.
+                We believe dining is more than just food – it’s an experience. Our cozy ambiance, attentive staff, and carefully curated menu create the perfect setting for family gatherings, romantic dinners, or casual outings.<br>
+            </p>
+        </div>
+
+        <div class="dish-container">
+            <img src="Downloads/dish.jpg" class="oval-image">
+        </div>
+
+    </div>
+     
+</section>
+    <!-- Contact Section -->
+    
+<section id="contact">
+    <h2>Contact Us</h2>
+
+    <form id="contactForm">
+
+        <input type="text" name="name" placeholder="Your Name" required>
+
+        <input type="email" name="email" placeholder="Your Email" required>
+
+        <textarea name="message" placeholder="Your Message" required></textarea>
+
+<button type="button">Send Message</button>
+    </form>
+</section>
+
+<!-- ✅ EmailJS Script -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Delicious Restaurant. All Rights Reserved.</p>
+    </footer>
+    
+   <script src="cart.js"></script>
+   <script src="script.js"></script>
+
+</body>
+</html>
+

@@ -1,0 +1,595 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: all 0.2s ease-in-out;
+}
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    height: 100vh;
+    
+
+}
+
+
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+    -webkit-font-smoothing: antialiased;
+
+    background-image: url('Downloads/restaurant.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: scroll;
+    
+}
+
+/* DARK OVERLAY */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.45);
+    z-index: -1;
+}
+
+/* ===============================
+   HEADER
+================================= */
+header {
+    background: rgba(20, 20, 20, 0.7);
+    backdrop-filter: blur(12px);
+    color: #fff;
+    padding: 15px 100px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+}
+
+header nav ul li {
+    margin-left: 25px;
+}
+
+header nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    position: relative;
+}
+
+header nav ul li a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background: #4CAF50;
+    transition: 0.3s;
+}
+
+header nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* ===============================
+   HERO
+================================= */
+.hero {
+    height: 90vh;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background: rgba(0,0,0,0.4);
+    padding: 40px;
+    border-radius: 20px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    text-shadow: 0 5px 20px rgba(0,0,0,0.6);
+}
+
+.hero p {
+    font-size: 20px;
+    margin: 15px 0;
+    color: #e0e0e0;
+}
+
+
+
+/* ===============================
+   SECTIONS
+================================= */
+section {
+    padding: 80px 10%;
+}
+
+
+#menu {
+    background: #0b020f;
+    text-align: center;
+}
+#menu h2 {
+    color: #ab60a9;
+    text-align: center;
+}
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); /* 4 items per row */
+    gap: 25px;
+}
+.menu-item {
+    width: 300px;
+    background: #fff;
+    padding: 10px;
+    border-radius: 38px;
+    
+    box-shadow: 0 10px 25px rgba(151, 17, 17, 0.1);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+
+.menu-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 
+        0 10px 25px rgba(16, 160, 226, 0.15),
+        0 20px 40px rgba(0,0,0,0.08);
+}
+.menu-item img {
+    width: 100%;
+    max-height: 150px;
+    object-fit: cover;
+    border-radius: 40px;
+}
+
+.menu-item h3 {
+    margin: 6px 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.menu-item button {
+    margin-top: 6px;
+    padding: 6px 12px;
+    border: none;
+    background: #4CAF50;
+    color: white;
+    border-radius: 100px;
+    cursor: pointer;
+}
+
+.menu-item button:hover {
+    background: #00c9a7;
+}
+#menu {
+    padding-left: 40px;
+    padding-right: 20px;
+}
+
+/* ===============================
+   ABOUT
+================================= */
+#about {
+    background: #ffffff;
+    padding: 100px ;
+    width:100%;
+}
+.about header{
+    text-align: left;
+}
+.about-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.about-text {
+    width: 65%;
+    text-align: left;
+}
+
+.about-text p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.dish-container {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    overflow: hidden;
+    
+}
+
+.oval-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+.dish-container {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    overflow: hidden; 
+    border: 4px solid #4CAF50;    
+
+    transition: 0.3s ease;
+}
+.dish-container:hover {
+     border-color: #ef21a7;
+}
+.oval-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    transition: all 0.4s ease;
+}
+
+/* HOVER EFFECT */
+.dish-container:hover .oval-image {
+    transform: scale(1.1);
+}
+
+
+/* ===============================
+   CONTACT
+================================= */
+#contact {
+    background: #f4f4f4;
+    text-align: center;
+}
+
+#contactForm {
+    max-width: 500px;
+    margin: auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+#contactForm input,
+#contactForm textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 2px solid #ccc;
+}
+
+#contactForm button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(45deg, #4CAF50, #00c9a7);
+    border: none;
+    color: white;
+    border-radius: 8px;
+}
+
+/* ===============================
+   CART PANEL
+================================= */
+#cartPanel {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    width: 260px;
+    background: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    z-index: 999;
+}
+
+
+/* ===============================
+   FLOATING CART BUTTON
+================================= */
+#floatingCart {
+    position: fixed;
+    right: 30px;
+    bottom: 540px;
+
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(45deg, #ff5722, #ff9800);
+    color: white;
+    font-size: 26px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    cursor: pointer;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    z-index: 1000;
+}
+
+#floatingCart:hover {
+    transform: scale(1.1);
+}
+
+/* Cart count */
+#cartCount {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: red;
+    color: white;
+    font-size: 12px;
+    padding: 4px 7px;
+    border-radius: 50%;
+}
+
+/* ===============================
+   SLIDE-IN CART PANEL
+================================= */
+#cartPanel {
+    position: fixed;
+    top: 0;
+    right: -320px;
+    width: 300px;
+    height: 100%;
+
+    background: white;
+    padding: 20px;
+
+    box-shadow: -10px 0 30px rgba(0,0,0,0.2);
+    transition: right 0.4s ease;
+    z-index: 999;
+}
+
+#cartPanel.open {
+    right: 0;
+}
+
+/* Cart list */
+#cartPanel ul {
+    list-style: none;
+    padding: 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+#cartPanel li {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+/* Buttons */
+#cartPanel button {
+    padding: 6px;
+    border: none;
+    background: #4CAF50;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Pulse animation */
+.cart-pulse {
+    animation: pulse 0.3s ease;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+/* ===============================
+   FOOTER
+================================= */
+footer {
+    background: linear-gradient(to right, #0e131c, #1c2833);
+    color: #fff;
+    text-align: center;
+    padding: 25px;
+     margin-bottom: -40px;
+}
+
+/* ===============================
+   RESPONSIVE
+================================= */
+@media(max-width: 768px) {
+    header {
+        padding: 15px 20px;
+       
+    }
+
+    .about-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .menu-item {
+        width: 120%;
+    }
+
+    section {
+        padding: 70px 20px;
+    }
+}
+    /* ===============================
+   CONTACT + LOCATION SPLIT
+================================= */
+
+#contactWrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 40px;
+    margin-top: 40px;
+    width: 100%;
+}
+
+/* LEFT (FORM) */
+#contactLeft {
+    flex: 1;
+}
+
+/* RIGHT (LOCATION) */
+#contactRight {
+    flex: 1;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 16px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+#contactRight h3 {
+    margin-bottom: 10px;
+}
+
+#contactRight p {
+    margin: 6px 0;
+    font-size: 15px;
+}
+
+/* BUTTON */
+#contactRight button {
+    margin: 15px 0;
+    padding: 10px 15px;
+    background: linear-gradient(45deg, #4CAF50, #00c9a7);
+    border: none;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* MAP */
+#contactRight iframe {
+    width: 100%;
+    height: 250px;
+    border-radius: 12px;
+    border: none;
+}
+
+/* RESPONSIVE (MOBILE) */
+@media (max-width: 768px) {
+    #contactWrapper {
+        flex-direction: column;
+    }
+}
+#checkoutBtn {
+    background: linear-gradient(45deg, #ff5722, #ff9800);
+    margin-top: 10px;
+}
+/* ===============================
+   PREMIUM FILTER BAR
+================================= */
+
+.menu-filters {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;              /* ✅ GAP BETWEEN BUTTONS */
+    margin: 30px 0 40px;    /* ✅ SPACE ABOVE & BELOW */
+    flex-wrap: wrap;
+
+}
+
+/* BUTTON STYLE */
+.filter-btn {
+    padding: 10px 18px;
+    border-radius: 15px;
+    border: none;
+    background: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    white-space: nowrap;
+    margin-bottom: 80px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+.filter-btn {
+    margin-right: 15px;
+}
+
+/* HOVER */
+.filter-btn:hover {
+    transform: translateY(-3px);
+}
+
+/* ACTIVE BUTTON (Swiggy style) */
+.filter-btn.active {
+    background: linear-gradient(45deg, #ff5722, #ff9800);
+    color: white;
+    box-shadow: 0 8px 25px rgba(255,87,34,0.4);
+}
+
+/* REMOVE GAP ABOVE CATEGORY BAR COMPLETELY */
+
+#menu {
+    padding-top: 60px;   /* reduce top spacing of section */
+}
+
+/* REMOVE DEFAULT H2 SPACE */
+#menu h2 {
+    margin: 0;
+    padding: 0;
+    line-height: 1.2;
+}
+
+
+/* FULL PAGE STRUCTURE */
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* MAIN CONTENT */
+.page-wrapper {
+    flex: 1;
+}
+
+/* REMOVE EXTRA SPACE FROM LAST SECTION */
+section:last-of-type {
+    margin-bottom: 0;
+    padding-bottom: 40px; /* small clean spacing */
+}
+#home {
+    background: url('Downloads/restaurant.jpg') no-repeat center/cover;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+

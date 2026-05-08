@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Order Success</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        /* Success page only */
+        .success-page{
+            font-family:'Poppins', sans-serif;
+            min-height:100vh;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            background:#0c0c0c;
+        }
+
+        /* Navbar */
+        header{
+            position:fixed;
+            top:0;
+            left:0;
+
+            width:100%;
+            z-index:1000;
+
+            background:#111;
+        }
+
+        nav{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+
+            padding:20px 80px;
+        }
+
+        .logo{
+            color:white;
+            font-size:28px;
+            font-weight:bold;
+        }
+
+        nav ul{
+            display:flex;
+            gap:30px;
+            list-style:none;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+        }
+
+        /* Success card */
+        .success-card{
+            width:90%;
+            max-width:500px;
+
+            background:rgb(230, 223, 223);
+            padding:40px;
+
+            border-radius:20px;
+
+            text-align:center;
+
+            box-shadow:0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        h2{
+            margin-bottom:25px;
+        }
+
+        #orderDetails p{
+            margin:12px 0;
+            font-size:18px;
+        }
+
+        h3{
+            margin-top:25px;
+        }
+
+        button{
+            margin-top:25px;
+            padding:12px 25px;
+
+            border:none;
+            border-radius:10px;
+
+            cursor:pointer;
+        }
+    </style>
+
+</head>
+
+<body class="success-page">
+
+    <!-- Navbar -->
+    <header>
+        <nav>
+
+            <div class="logo">Delicious</div>
+
+            <ul>
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#menu">Menu</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="index.html#logout">Logout</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- Success Card -->
+    <div class="success-card">
+
+        <h2>Order Confirmed ✅</h2>
+
+        <div id="orderDetails"></div>
+
+        
+
+    </div>
+
+
+    <script>
+        let order = JSON.parse(localStorage.getItem("order")) || [];
+        let container = document.getElementById("orderDetails");
+
+        let total = 0;
+
+        order.forEach(item => {
+            let p = document.createElement("p");
+
+            let itemTotal = item.price * item.quantity;
+            total += itemTotal;
+
+            p.innerText =
+                item.name + " x" +
+                item.quantity + " = ₹" +
+                itemTotal;
+
+            container.appendChild(p);
+        });
+
+        let totalText = document.createElement("h3");
+        totalText.innerText = "Total Paid: ₹" + total;
+
+        container.appendChild(totalText);
+
+
+        function goHome(){
+
+            localStorage.removeItem("cart");
+            localStorage.removeItem("order");
+
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+</html>
